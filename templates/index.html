@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>osu! Beatmap Music Player</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div id="ambient-bg" class="ambient-bg"></div>
+    <div class="app-container">
+        
+        <!-- Sidebar containing scan path, search/sort, and track list -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <i data-lucide="disc" class="rotating-logo"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>osu! Player</h1>
+                        <span>Music Importer</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Path scanner card -->
+            <div class="card scan-card">
+                <h3>Songs Directory</h3>
+                <div class="input-group">
+                    <input type="text" id="songs-path-input" placeholder="Path to osu! Songs folder..." autocomplete="off">
+                    <button id="scan-btn" title="Scan songs directory">
+                        <i data-lucide="folder-search"></i> Scan
+                    </button>
+                </div>
+                <div id="scan-status" class="scan-status">Ready to scan.</div>
+            </div>
+
+            <!-- Playlist controls (Search & Sort) -->
+            <div class="playlist-controls">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="search-input" placeholder="Search track, artist, creator...">
+                </div>
+                <div class="sort-box">
+                    <i data-lucide="sliders-horizontal"></i>
+                    <select id="sort-select">
+                        <option value="default">Default Sort</option>
+                        <option value="title">Title (A-Z)</option>
+                        <option value="artist">Artist (A-Z)</option>
+                        <option value="folder">Folder Name</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Track List -->
+            <div class="track-list-container">
+                <div id="track-list" class="track-list">
+                    <div class="empty-state">
+                        <i data-lucide="music-4"></i>
+                        <p>No songs loaded yet. Enter your osu! Songs folder above and click Scan.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Display containing artwork, visualizer and player controls -->
+        <main class="main-panel">
+            <!-- Sidebar toggle button -->
+            <button id="sidebar-toggle" class="sidebar-toggle-btn" title="Toggle Playlist (H)">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="viewer-container">
+                <!-- Large Album Art and Visualizer Canvas overlay -->
+                <div class="now-playing-visualizer">
+                    <div class="visualizer-wrapper">
+                        <canvas id="visualizer-canvas"></canvas>
+                        <div class="album-art-ring">
+                            <img id="player-album-art" src="/static/default_art.png" alt="Album Art">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Song Details -->
+                <div class="song-details">
+                    <h2 id="player-title" class="title-glowing">Welcome to osu! Player</h2>
+                    <p id="player-artist">Select a song from the playlist or scan a folder.</p>
+                    <p id="player-creator" class="creator-badge"></p>
+                </div>
+
+                <!-- Web Audio Element -->
+                <audio id="audio-element" crossOrigin="anonymous"></audio>
+
+                <!-- Player Interactive Control Bar -->
+                <div class="player-controls-container">
+                    
+                    <!-- Progress Bar -->
+                    <div class="progress-bar-container">
+                        <span id="current-time">0:00</span>
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-bg" id="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                                <div class="progress-handle" id="progress-handle"></div>
+                            </div>
+                        </div>
+                        <span id="total-time">0:00</span>
+                    </div>
+
+                    <!-- Buttons Row -->
+                    <div class="controls-row">
+                        <div class="action-buttons secondary-controls">
+                            <button id="shuffle-btn" class="control-btn" title="Shuffle (S)">
+                                <i data-lucide="shuffle"></i>
+                            </button>
+                        </div>
+
+                        <div class="action-buttons primary-controls">
+                            <button id="prev-btn" class="control-btn" title="Previous (Left)">
+                                <i data-lucide="skip-back"></i>
+                            </button>
+                            <button id="play-btn" class="control-btn play-pause-btn" title="Play/Pause (Space)">
+                                <i data-lucide="play" id="play-icon"></i>
+                            </button>
+                            <button id="next-btn" class="control-btn" title="Next (Right)">
+                                <i data-lucide="skip-forward"></i>
+                            </button>
+                        </div>
+
+                        <div class="action-buttons secondary-controls">
+                            <button id="repeat-btn" class="control-btn" title="Repeat (R)">
+                                <i data-lucide="repeat"></i>
+                            </button>
+                            <div class="volume-container">
+                                <button id="mute-btn" class="control-btn" title="Mute (M)">
+                                    <i data-lucide="volume-2" id="volume-icon"></i>
+                                </button>
+                                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.7">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
